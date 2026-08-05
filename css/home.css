@@ -13,7 +13,6 @@
     gap: 1.25rem;
     display: flex;
     flex-direction: column;
-    padding: 15px;
 }
 
 .hero-copy p:first-of-type {
