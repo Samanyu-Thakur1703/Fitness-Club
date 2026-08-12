@@ -128,7 +128,7 @@ footer button {
 }
 
 
-/* Left Section */
+
 #touch {
   flex: 1;
   min-width: 280px;
@@ -235,4 +235,5 @@ footer button {
   align-items: flex-start;
   gap: 40px;
   padding: 60px 8%;
-  flex-wrap: wrap;}
+  flex-wrap: wrap;
+}
