@@ -1,0 +1,25 @@
+{
+  "name": "the-vybe-react",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/services.test.js",
+    "test:e2e": "node tests/e2e.js",
+    "format": "prettier --write src tests *.md *.json *.js index.html"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.0",
+    "playwright": "^1.57.0",
+    "prettier": "^3.10.1",
+    "vite": "^7.0.0"
+  }
+}
