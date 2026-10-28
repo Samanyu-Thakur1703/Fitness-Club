@@ -1,0 +1,157 @@
+/* ===========================================================================
+ * forms.css — shared form styles (Login, Register and Contact pages)
+ * =========================================================================== */
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .form-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #9a9282;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-theme="light"] .form-group label {
+  color: #6a6870;
+}
+
+.form-control {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.8rem 1.1rem;
+  background: #0d0f17;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: #e8e0d0;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+}
+
+.form-control::placeholder {
+  color: #4a4d5a;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #f5c842;
+  box-shadow: 0 0 0 3px rgba(245, 200, 66, 0.15);
+  background: #11131c;
+}
+
+/* Maintain dark theme aesthetic during browser autofill */
+.form-control:-webkit-autofill,
+.form-control:-webkit-autofill:hover,
+.form-control:-webkit-autofill:focus {
+  -webkit-text-fill-color: #e8e0d0;
+  -webkit-box-shadow: 0 0 0px 1000px #0d0f17 inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+[data-theme="light"] .form-control {
+  background: #f7f4ef;
+  border-color: rgba(0, 0, 0, 0.12);
+  color: #1a1b22;
+}
+
+[data-theme="light"] .form-control::placeholder {
+  color: #9a9aa8;
+}
+
+[data-theme="light"] .form-control:focus {
+  border-color: #b38728;
+  box-shadow: 0 0 0 3px rgba(179, 135, 40, 0.15);
+  background: #ffffff;
+}
+
+[data-theme="light"] .form-control:-webkit-autofill,
+[data-theme="light"] .form-control:-webkit-autofill:hover,
+[data-theme="light"] .form-control:-webkit-autofill:focus {
+  -webkit-text-fill-color: #1a1b22;
+  -webkit-box-shadow: 0 0 0px 1000px #f7f4ef inset;
+}
+
+textarea.form-control {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Submit button */
+.form-submit-btn {
+  min-height: 50px;
+  width: 100%;
+  background: #f5c842;
+  color: #0a0b0f;
+  font-family:
+    "Outfit",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  border-radius: 9999px;
+  padding: 0.85rem 1.5rem;
+  box-shadow: 0 0 28px rgba(245, 200, 66, 0.35);
+  transition: all 0.2s ease;
+  margin-top: 0.5rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.form-submit-btn:hover {
+  background: #ffd84a;
+  transform: translateY(-2px);
+  box-shadow: 0 0 40px rgba(245, 200, 66, 0.55);
+}
+
+.form-submit-btn:active {
+  transform: translateY(0);
+}
+
+.form-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+[data-theme="light"] .form-submit-btn {
+  background: #b38728;
+  color: #ffffff;
+  box-shadow: 0 0 22px rgba(179, 135, 40, 0.3);
+}
+
+[data-theme="light"] .form-submit-btn:hover {
+  background: #c5a04a;
+  box-shadow: 0 0 32px rgba(179, 135, 40, 0.5);
+}
+
+/* ===========================================================================
+ * Switch Links & Demo Account Box
+ * =========================================================================== */
