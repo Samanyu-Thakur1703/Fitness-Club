@@ -1,6 +1,6 @@
 # 🏋️‍♂️ Fitness Club Website
 
-A responsive, semantic HTML5/CSS3 frontend architecture built for a modern Fitness Club. Designed with clean modular layout principles using relative file paths to ensure seamless future migration to **React** and **DBMS (SQL / MongoDB)** integration.
+A responsive, semantic HTML5/CSS3 frontend architecture developed for a modern Fitness Club. Designed with clean modular layout principles, structured styling, and relative file paths to ensure maintainability, scalability, and seamless future migration to React and DBMS (SQL / MongoDB) integration.
 
 ---
 
