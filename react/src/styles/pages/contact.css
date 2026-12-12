@@ -1,0 +1,418 @@
+/* ===========================================================================
+ * contact.css — Contact page (/contact)
+ * =========================================================================== */
+
+.contact-hero-banner {
+  position: relative;
+  width: 100%;
+  padding: 4rem 1.25rem 3rem;
+  background-color: #0d0f17;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  text-align: center;
+}
+
+[data-theme="light"] .contact-hero-banner {
+  background-color: #ede8e0;
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+.contact-hero-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.contact-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 1.15rem;
+  background: rgba(32, 178, 170, 0.1);
+  border: 1px solid rgba(32, 178, 170, 0.38);
+  border-radius: 9999px;
+  color: #20b2aa;
+  font-family:
+    "Outfit",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+[data-theme="light"] .contact-badge {
+  color: #1a8c85;
+  background: rgba(32, 178, 170, 0.08);
+  border-color: rgba(32, 178, 170, 0.3);
+}
+
+.contact-hero-inner h1 {
+  font-family:
+    "Outfit",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  font-size: clamp(2rem, 5.5vw, 3rem);
+  font-weight: 900;
+  color: #f5c842;
+  text-shadow: 0 0 30px rgba(245, 200, 66, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+[data-theme="light"] .contact-hero-inner h1 {
+  color: #b38728;
+  text-shadow: none;
+}
+
+.contact-hero-inner p {
+  color: #9a9282;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  max-width: 600px;
+}
+
+[data-theme="light"] .contact-hero-inner p {
+  color: #5a5760;
+}
+
+.contact-main-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.contact-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.form-container {
+  background: #12141e;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 3px solid #f5c842;
+  border-radius: 18px;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+[data-theme="light"] .form-container {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.07);
+  border-top-color: #b38728;
+}
+
+.form-container h2 {
+  font-family:
+    "Outfit",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #e8e0d0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+[data-theme="light"] .form-container h2 {
+  color: #1a1b22;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Contact inputs are slightly more compact than the auth ones */
+.contact-form .form-group {
+  gap: 0.45rem;
+}
+
+.contact-form .form-control {
+  padding: 0.75rem 1rem;
+}
+
+.info-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.info-card {
+  background: #12141e;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-left: 3px solid #20b2aa;
+  border-radius: 16px;
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+[data-theme="light"] .info-card {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.07);
+  border-left-color: #1a8c85;
+}
+
+.info-card h3 {
+  font-family:
+    "Outfit",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #e8e0d0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+[data-theme="light"] .info-card h3 {
+  color: #1a1b22;
+}
+
+.info-card h3 svg {
+  width: 22px;
+  height: 22px;
+  color: #20b2aa;
+}
+
+[data-theme="light"] .info-card h3 svg {
+  color: #1a8c85;
+}
+
+.hours-table {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  font-size: 0.92rem;
+}
+
+.hours-row:last-child {
+  border-bottom: none;
+}
+
+[data-theme="light"] .hours-row {
+  border-bottom-color: rgba(0, 0, 0, 0.04);
+}
+
+.hours-day {
+  color: #e8e0d0;
+  font-weight: 600;
+}
+
+[data-theme="light"] .hours-day {
+  color: #1a1b22;
+}
+
+.hours-time {
+  color: #f5c842;
+  font-weight: 700;
+}
+
+[data-theme="light"] .hours-time {
+  color: #b38728;
+}
+
+.contact-details-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.contact-details-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: #9a9282;
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+[data-theme="light"] .contact-details-list li {
+  color: #5a5760;
+}
+
+.contact-details-list strong {
+  color: #e8e0d0;
+  min-width: 60px;
+}
+
+[data-theme="light"] .contact-details-list strong {
+  color: #1a1b22;
+}
+
+.contact-details-list a {
+  color: #20b2aa;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  display: inline;
+}
+
+.contact-details-list a:hover {
+  color: #2dd9d0;
+  text-decoration: underline;
+}
+
+[data-theme="light"] .contact-details-list a {
+  color: #1a8c85;
+}
+
+[data-theme="light"] .contact-details-list a:hover {
+  color: #136b65;
+}
+
+.faq-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.faq-heading {
+  text-align: center;
+}
+
+.faq-heading h2 {
+  font-family:
+    "Outfit",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #f5c842;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.faq-heading h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  background: linear-gradient(90deg, #f5c842, #20b2aa);
+  margin: 0.65rem auto 0;
+  border-radius: 9999px;
+}
+
+[data-theme="light"] .faq-heading h2 {
+  color: #b38728;
+}
+
+[data-theme="light"] .faq-heading h2::after {
+  background: linear-gradient(90deg, #b38728, #1a8c85);
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.faq-card {
+  background: #12141e;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-left: 3px solid rgba(245, 200, 66, 0.5);
+  border-radius: 14px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.faq-card:hover {
+  border-left-color: #f5c842;
+  transform: translateY(-2px);
+}
+
+[data-theme="light"] .faq-card {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, 0.06);
+  border-left-color: rgba(179, 135, 40, 0.4);
+}
+
+[data-theme="light"] .faq-card:hover {
+  border-left-color: #b38728;
+}
+
+.faq-card h4 {
+  font-family:
+    "Outfit",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #e8e0d0;
+}
+
+[data-theme="light"] .faq-card h4 {
+  color: #1a1b22;
+}
+
+.faq-card p {
+  color: #9a9282;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+[data-theme="light"] .faq-card p {
+  color: #5a5760;
+}
+
+@media (min-width: 640px) {
+  .faq-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .contact-layout-grid {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2.5rem;
+  }
+
+  .form-container {
+    padding: 2.5rem 2rem;
+  }
+}
