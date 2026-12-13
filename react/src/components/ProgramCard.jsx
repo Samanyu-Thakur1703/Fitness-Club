@@ -1,5 +1,7 @@
+import { memo } from "react";
 import { Link } from "react-router-dom";
-export default function ProgramCard({ program }) {
+
+const ProgramCard = memo(function ProgramCard({ program }) {
   return (
     <Link to={"/programs/" + program.slug} className="program-card">
       <div className="program-image">
@@ -17,4 +19,6 @@ export default function ProgramCard({ program }) {
       </div>
     </Link>
   );
-}
+});
+
+export default ProgramCard;

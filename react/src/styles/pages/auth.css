@@ -16,7 +16,7 @@
 .auth-hero {
   position: relative;
   width: 100%;
-  padding: 3.5rem 1.25rem 2.5rem;
+  padding: 2.75rem 1rem 2rem;
   background-color: #0d0f17;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   text-align: center;
@@ -128,7 +128,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 3.5rem 1.25rem 5rem;
+  padding: 2rem 1rem 4rem;
   position: relative;
 }
 
@@ -138,8 +138,8 @@
   background: #12141e;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-top: 3px solid #f5c842;
-  border-radius: 20px;
-  padding: 2.5rem 2.25rem;
+  border-radius: 16px;
+  padding: 2rem 1.25rem;
   box-shadow:
     0 24px 60px rgba(0, 0, 0, 0.65),
     0 0 40px rgba(245, 200, 66, 0.05);
@@ -279,17 +279,17 @@
  * Responsive Breakpoints
  * =========================================================================== */
 
-@media (max-width: 480px) {
+@media (min-width: 481px) {
   .auth-hero {
-    padding: 2.75rem 1rem 2rem;
+    padding: 3.5rem 1.25rem 2.5rem;
   }
 
   .auth-section {
-    padding: 2rem 1rem 4rem;
+    padding: 3.5rem 1.25rem 5rem;
   }
 
   .auth-card {
-    padding: 2rem 1.25rem;
-    border-radius: 16px;
+    padding: 2.5rem 2.25rem;
+    border-radius: 20px;
   }
 }

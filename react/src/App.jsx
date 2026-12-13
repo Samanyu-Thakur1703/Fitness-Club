@@ -1,15 +1,17 @@
+import { Suspense, lazy } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Layout from "./components/layout/Layout";
 import { useAuth } from "./context/AuthContext";
 import { usePageSetup } from "./hooks/usePageSetup";
-import Splash from "./pages/Splash";
-import Home from "./pages/Home";
-import Contact from "./pages/Contact";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import Profile from "./pages/Profile";
-import ProgramDetail from "./pages/ProgramDetail";
-import NotFound from "./pages/NotFound";
+
+const Splash = lazy(() => import("./pages/Splash"));
+const Home = lazy(() => import("./pages/Home"));
+const Contact = lazy(() => import("./pages/Contact"));
+const Login = lazy(() => import("./pages/Login"));
+const Register = lazy(() => import("./pages/Register"));
+const Profile = lazy(() => import("./pages/Profile"));
+const ProgramDetail = lazy(() => import("./pages/ProgramDetail"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Old .html links from the HTML/CSS/JS version still work:
 // they redirect to the matching React route.
@@ -42,47 +44,55 @@ export default function App() {
         </div>
       )}
 
-      <Routes>
-        <Route path="/" element={<Splash />} />
+      <Suspense
+        fallback={
+          <div className="route-loading" role="status">
+            LOADING PAGE…
+          </div>
+        }
+      >
+        <Routes>
+          <Route path="/" element={<Splash />} />
 
-        {/* Every page below gets the header and footer */}
-        <Route element={<Layout />}>
-          <Route path="/home" element={<Home />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/programs/:slug" element={<ProgramDetail />} />
-          <Route path="*" element={<NotFound />} />
-        </Route>
+          {/* Every page below gets the header and footer */}
+          <Route element={<Layout />}>
+            <Route path="/home" element={<Home />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/programs/:slug" element={<ProgramDetail />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
 
-        {/* Profile waits until the saved login has been restored */}
-        <Route
-          path="/profile"
-          element={
-            isInitializing ? (
-              <div className="route-loading" role="status">
-                LOADING ATHLETE PROFILE…
-              </div>
-            ) : (
-              <Layout />
-            )
-          }
-        >
-          <Route index element={<Profile />} />
-        </Route>
-
-        <Route
-          path="/programs"
-          element={<Navigate to="/home#programs" replace />}
-        />
-        {Object.entries(oldHtmlLinks).map(([from, to]) => (
+          {/* Profile waits until the saved login has been restored */}
           <Route
-            key={from}
-            path={from}
-            element={<Navigate to={to + hash} replace />}
+            path="/profile"
+            element={
+              isInitializing ? (
+                <div className="route-loading" role="status">
+                  LOADING ATHLETE PROFILE…
+                </div>
+              ) : (
+                <Layout />
+              )
+            }
+          >
+            <Route index element={<Profile />} />
+          </Route>
+
+          <Route
+            path="/programs"
+            element={<Navigate to="/home#programs" replace />}
           />
-        ))}
-      </Routes>
+          {Object.entries(oldHtmlLinks).map(([from, to]) => (
+            <Route
+              key={from}
+              path={from}
+              element={<Navigate to={to + hash} replace />}
+            />
+          ))}
+        </Routes>
+      </Suspense>
     </>
   );
 }

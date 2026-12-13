@@ -1,4 +1,11 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 const ThemeContext = createContext(null);
 function initialTheme() {
   try {
@@ -32,12 +39,13 @@ export function ThemeProvider({ children }) {
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);
   }, []);
-  const toggleTheme = () =>
-    setTheme((previous) => (previous === "dark" ? "light" : "dark"));
+  const toggleTheme = useCallback(
+    () => setTheme((previous) => (previous === "dark" ? "light" : "dark")),
+    [],
+  );
+  const value = useMemo(() => ({ theme, toggleTheme }), [theme, toggleTheme]);
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
-      {children}
-    </ThemeContext.Provider>
+    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );
 }
 export function useTheme() {

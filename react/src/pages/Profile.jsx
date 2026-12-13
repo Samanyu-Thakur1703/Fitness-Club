@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { CopyIcon, DownloadIcon, LogoutIcon } from "../components/Icons";
 import { useAuth } from "../context/AuthContext";
@@ -58,9 +58,12 @@ export default function Profile() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [accounts] = useState(readPublicAccounts);
-  const formattedJson = JSON.stringify({ users: accounts }, null, 2);
+  const formattedJson = useMemo(
+    () => JSON.stringify({ users: accounts }, null, 2),
+    [accounts],
+  );
 
-  async function handleLogout() {
+  const handleLogout = useCallback(async () => {
     if (!window.confirm("Are you sure you want to sign out?")) return;
     try {
       await logout();
@@ -68,9 +71,9 @@ export default function Profile() {
     } catch (error) {
       window.alert(error.message);
     }
-  }
+  }, [logout, navigate]);
 
-  function downloadJson() {
+  const downloadJson = useCallback(() => {
     const url = URL.createObjectURL(
       new Blob([formattedJson], { type: "application/json" }),
     );
@@ -81,16 +84,16 @@ export default function Profile() {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
+  }, [formattedJson]);
 
-  async function copyJson() {
+  const copyJson = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(formattedJson);
       window.alert("Database JSON copied to clipboard!");
     } catch {
       window.alert("Failed to copy. Please manually select the code box.");
     }
-  }
+  }, [formattedJson]);
 
   return (
     <>

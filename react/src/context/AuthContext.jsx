@@ -1,4 +1,11 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 import * as auth from "../services/auth.js";
 const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
@@ -38,28 +45,26 @@ export function AuthProvider({ children }) {
       window.removeEventListener("storage", sync);
     };
   }, []);
-  async function login(credentials) {
+  const login = useCallback(async (credentials) => {
     const account = await auth.login(credentials);
     setUser(account);
     setError("");
     return account;
-  }
-  async function register(credentials) {
+  }, []);
+  const register = useCallback(async (credentials) => {
     const account = await auth.register(credentials);
     setError("");
     return account;
-  }
-  async function logout() {
+  }, []);
+  const logout = useCallback(async () => {
     await auth.logout();
     setUser(null);
-  }
-  return (
-    <AuthContext.Provider
-      value={{ user, isInitializing, error, login, register, logout }}
-    >
-      {children}
-    </AuthContext.Provider>
+  }, []);
+  const value = useMemo(
+    () => ({ user, isInitializing, error, login, register, logout }),
+    [user, isInitializing, error, login, register, logout],
   );
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 export function useAuth() {
   const context = useContext(AuthContext);
