@@ -19,6 +19,7 @@ function NavLinks({ user, onAuthClick, buttonId }) {
     <>
       <Link to="/home#hero">HOME</Link>
       <Link to="/home#programs">PROGRAMS</Link>
+      <Link to="/exercises">EXERCISES</Link>
       <Link to="/contact">CONTACT US</Link>
       <Link to={user ? "/profile" : "/login"} className="signin">
         {user ? "👤 " + firstName : "SIGN IN"}

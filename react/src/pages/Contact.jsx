@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ClockIcon, MapPinIcon } from "../components/Icons";
 import { programOptions } from "../data/programs";
 import { useForm } from "../hooks/useForm";
@@ -43,13 +44,15 @@ const faqs = [
 ];
 
 export default function Contact() {
+  const [successMessage, setSuccessMessage] = useState("");
   const { values, loading, error, handleChange, handleSubmit, reset } = useForm(
     emptyForm,
     async (values) => {
+      setSuccessMessage("");
       await saveInquiry(values);
-      window.alert(
+      setSuccessMessage(
         "Thank you, " +
-          values.name +
+          values.name.trim() +
           "! Your inquiry has been saved on this device. This demo does not send messages to the coaching team.",
       );
       reset();
@@ -159,6 +162,16 @@ export default function Contact() {
                 >
                   {loading ? "SENDING MESSAGE…" : "SEND MESSAGE"}
                 </button>
+                {successMessage && (
+                  <div
+                    id="contactSuccess"
+                    className="form-success"
+                    role="status"
+                    aria-live="polite"
+                  >
+                    {successMessage}
+                  </div>
+                )}
               </form>
             </div>
 

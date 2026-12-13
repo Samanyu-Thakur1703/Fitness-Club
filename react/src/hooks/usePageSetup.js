@@ -4,6 +4,7 @@ import { useLocation } from "react-router-dom";
 const titles = {
   "/": "Fitness Club Loading",
   "/home": "THE VYBE - Fitness Club",
+  "/exercises": "Exercise Library - THE VYBE",
   "/contact": "Contact Us - THE VYBE",
   "/login": "Sign In - THE VYBE",
   "/register": "Sign Up - THE VYBE",

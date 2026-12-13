@@ -38,6 +38,7 @@ export default function Footer() {
           <nav className="footer-links" aria-label="Footer navigation">
             <Link to="/home#hero">Home</Link>
             <Link to="/home#programs">Programs</Link>
+            <Link to="/exercises">Exercise Library</Link>
             <Link to={isProfile ? "/profile" : "/home#touch"}>
               {isProfile ? "My Profile" : "About Us"}
             </Link>

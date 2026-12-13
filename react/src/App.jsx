@@ -11,6 +11,7 @@ const Login = lazy(() => import("./pages/Login"));
 const Register = lazy(() => import("./pages/Register"));
 const Profile = lazy(() => import("./pages/Profile"));
 const ProgramDetail = lazy(() => import("./pages/ProgramDetail"));
+const Exercises = lazy(() => import("./pages/Exercises"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Old .html links from the HTML/CSS/JS version still work:
@@ -57,6 +58,7 @@ export default function App() {
           {/* Every page below gets the header and footer */}
           <Route element={<Layout />}>
             <Route path="/home" element={<Home />} />
+            <Route path="/exercises" element={<Exercises />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
