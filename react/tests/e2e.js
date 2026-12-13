@@ -48,6 +48,7 @@ try {
     "splash progress bar",
   );
   await page.waitForURL("**/home", { timeout: 7000 });
+  await page.waitForSelector(".program-card img");
   check(
     (await page.locator(".program-card img").count()) === 4,
     "four array-driven program images",
@@ -74,6 +75,7 @@ try {
     "nutrition-coaching",
   ]) {
     await page.goto(base + "/programs/" + slug);
+    await page.waitForSelector(".program-hero h1");
     check(
       await page.locator(".program-hero h1").isVisible(),
       slug + " details",
@@ -173,6 +175,7 @@ try {
     "logout updates navbar",
   );
   await page.goto(base + "/profile");
+  await page.waitForSelector("#guestSection");
   check(
     await page.locator("#guestSection").isVisible(),
     "guest profile fallback",
@@ -211,6 +214,7 @@ try {
   );
   for (const route of [
     "/home",
+    "/exercises",
     "/contact",
     "/login",
     "/register",
@@ -218,6 +222,7 @@ try {
     "/profile",
   ]) {
     await page.goto(base + route);
+    await page.waitForSelector("main");
     await page.waitForTimeout(80);
     check(
       await page.evaluate(
@@ -227,11 +232,13 @@ try {
     );
   }
   await page.goto(base + "/home");
+  await page.waitForSelector(".program-card img");
   await page.screenshot({
     path: path.join(resultDir, "react-home-mobile.png"),
     fullPage: true,
   });
   await page.goto(base + "/missing");
+  await page.waitForSelector("h1");
   check(
     await page.getByRole("heading", { name: "PAGE NOT FOUND" }).isVisible(),
     "not-found fallback",
