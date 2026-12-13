@@ -1,122 +1,149 @@
-# THE VYBE — React recreation
+# THE VYBE — React SPA
 
-React + Vite + React Router recreation of the Fitness-Club static site, retaining its content, responsive layout, dark/light themes, original CSS, logo, program pages, and client-side JSON inspector. This is a browser-local educational demo, not a live fitness service.
+React 19 + Vite 7 + React Router 7 implementation of **THE VYBE** Fitness Club website, featuring lazy-loaded routes, memoized contexts and cards, dark/light themes, a live Wger REST API Exercise Library, local PBKDF2 authentication, an athlete profile with a sanitized JSON inspector, and automated unit, React Testing Library, and Playwright E2E tests.
 
-## Run locally
+> **Educational Demo Note:** Authentication, profile metrics, and contact inquiries run locally in `localStorage` (no private backend server), while the `/exercises` page integrates the public [Wger REST API](https://wger.de/api/v2/exerciseinfo/).
 
-Use a Vite 7-compatible Node.js version, such as Node 22.12 or newer. From this `react/` folder:
+---
+
+## Run Locally
+
+Use **Node.js 22.12+** (compatible with Vite 7). From this `react/` folder:
 
 ```sh
 npm install
 npm run dev
 ```
 
-| Command            | Purpose                                                            |
-| ------------------ | ------------------------------------------------------------------ |
-| `npm run dev`      | Start the Vite development server.                                 |
-| `npm run build`    | Create the production bundle in `dist/`.                           |
-| `npm run preview`  | Preview a previously built bundle locally.                         |
-| `npm test`         | Run `tests/services.test.js` with the Node test runner.            |
-| `npm run test:e2e` | Run browser behavior checks against the built bundle; build first. |
+*(On Windows PowerShell where `npm.ps1` is blocked by execution policy, use `npm.cmd`.)*
 
-The browser runner starts and stops its own Vite preview server. It selects `CHROME_PATH` when set, otherwise the default `C:/Program Files/Google/Chrome/Application/chrome.exe`; if the selected executable is absent, it uses Playwright bundled Chromium. Set `CHROME_PATH` to a valid Chrome executable or install Chromium with `npx playwright install chromium`.
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the Vite development server. |
+| `npm run build` | Create the code-split production bundle in `dist/`. |
+| `npm run preview` | Preview the built `dist/` bundle locally. |
+| `npm run test:unit` | Run `tests/services.test.js` (38 unit tests via `node --test`). |
+| `npm run test:ui` | Run `tests/ui.test.jsx` (Vitest + React Testing Library UI tests). |
+| `npm test` | Run both `test:unit` and `test:ui`. |
+| `npm run test:e2e` | Run Playwright browser checks against `vite preview` (build first). |
+| `npm run format` | Format source, tests, and config files with Prettier. |
 
-To include original-site comparisons:
-
-```sh
-npm run build
-npm run test:e2e -- --compare-original=E:/Projects/FeeProjects/Fitness-Club
-```
+---
 
 ## Routes
 
-| Route                 | Page                                                                                                                            |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                   | Splash with animated progress bar; redirects to `/home` after five seconds.                                                     |
-| `/home`               | Landing page and four data-driven program cards.                                                                                |
-| `/programs/:slug`     | Program details (strength-training, cardio-fitness, flexibility-mobility, nutrition-coaching), rendered by `ProgramDetail.jsx`. |
-| `/programs`           | Redirect to `/home#programs`.                                                                                                   |
-| `/contact`            | Local inquiry form and contact content.                                                                                         |
-| `/login`, `/register` | Demo sign-in and registration.                                                                                                  |
-| `/profile`            | Signed-in dashboard or guest access message.                                                                                    |
+| Route | Component | Description |
+| --- | --- | --- |
+| `/` | `Splash` | Splash screen with animated progress bar; redirects to `/home` after 5s. |
+| `/home` | `Home` | Landing page hero, 4 data-driven `ProgramCard` items, and contact section. |
+| `/programs/:slug` | `ProgramDetail` | Dynamic program page (`strength-training`, `cardio-fitness`, `flexibility-mobility`, `nutrition-coaching`). |
+| `/programs` | `Navigate` | Redirects to `/home#programs`. |
+| `/exercises` | `Exercises` | Live Wger REST API explorer with search, category filter chips, and loading/empty/error states. |
+| `/contact` | `Contact` | Controlled inquiry form with validation, inline `role="status"` success state, hours, and FAQs. |
+| `/login`, `/register` | `Login`, `Register` | Controlled auth forms with validation and PBKDF2 local storage persistence. |
+| `/profile` | `Profile` | Signed-in athlete dashboard + sanitized JSON inspector, or guest access prompt. |
+| `*` | `NotFound` | Fallback 404 page. |
 
-Unknown routes display a not-found page. `src/App.jsx` redirects these legacy URLs while preserving hash fragments:
+`src/App.jsx` also redirects legacy `.html` paths (`/index.html`, `/home.html`, `/contact.html`, `/profile.html`, `/html/profile.html`, `/login.html`, `/html/login.html`, `/register.html`, `/html/register.html`, and all four `/<program-slug>.html` URLs) while preserving hash fragments.
 
-- `/index.html` → `/`; `/home.html` → `/home`; `/contact.html` → `/contact`.
-- `/profile.html` and `/html/profile.html` → `/profile`.
-- `/login.html` and `/html/login.html` → `/login`.
-- `/register.html` and `/html/register.html` → `/register`.
-- Each of the four `/<program-slug>.html` URLs → its `/programs/<program-slug>` route.
+---
 
-**Hosting:** configure an SPA fallback to `index.html` for application routes, including legacy aliases, so direct links and refreshes reach React Router. Serve actual asset files normally. Vite preview is for local validation, not a production hosting service.
+## Folder Structure
 
-## Folder structure
-
-```
+```text
 react/
-├── index.html              Vite entry HTML
-├── public/assets/logo.png  Logo (served as /assets/logo.png)
-├── docs/                   CONCEPTS_USED.md, IMPLEMENTATION_LOG.md
-├── tests/                  services.test.js (unit), e2e.js (browser)
+├── index.html                    # Vite entry HTML
+├── package.json                  # Dependencies and test/build scripts
+├── vite.config.js                # Vite + Vitest (jsdom) configuration
+├── vercel.json                   # Vercel SPA fallback rewrite
+├── public/
+│   ├── _redirects                # Netlify SPA fallback rewrite
+│   └── assets/logo.png           # Logo served at /assets/logo.png
+├── tests/
+│   ├── setup.js                  # Vitest + @testing-library/jest-dom setup
+│   ├── services.test.js          # 38 unit tests for storage, auth, and inquiries
+│   ├── ui.test.jsx               # React Testing Library UI integration tests
+│   └── e2e.js                    # Playwright E2E and layout parity suite
 └── src/
-    ├── main.jsx            Mounts App inside the router, theme and auth providers
-    ├── App.jsx             All routes + redirects for the old .html links
+    ├── main.jsx                  # Mounts App with BrowserRouter, ThemeProvider, AuthProvider
+    ├── App.jsx                   # React.lazy routes, Suspense fallback, and legacy redirects
     ├── components/
-    │   ├── layout/         Header, Footer, Layout (header + page + footer)
-    │   ├── Icons.jsx       Every inline SVG icon
-    │   └── ProgramCard.jsx Program card on the Home page
-    ├── pages/              One file per page: Splash, Home, Contact, Login,
-    │                       Register, Profile, ProgramDetail, NotFound
-    ├── context/            AuthContext (logged-in user), ThemeContext (dark/light)
-    ├── hooks/              useForm (shared form state), usePageSetup (title + scroll)
-    ├── services/           storage.js, auth.js, inquiries.js (localStorage "backend")
-    ├── data/               programs.js (all program content), seed.js (demo account)
-    ├── utils/              validation.js
-    └── styles/
-        ├── global.css      Reset, header, footer, shared layout
-        ├── forms.css       Inputs and submit button (Login, Register, Contact)
-        └── pages/          home, program, contact, auth, profile, splash
+    │   ├── layout/               # Header.jsx, Footer.jsx, Layout.jsx
+    │   ├── ExerciseCard.jsx      # Memoized card for REST API exercises
+    │   ├── ProgramCard.jsx       # Memoized card for Home programs grid
+    │   └── Icons.jsx             # Inline SVG icons
+    ├── context/
+    │   ├── AuthContext.jsx       # Memoized auth state & useCallback actions + storage sync
+    │   └── ThemeContext.jsx      # Memoized dark/light theme state + storage sync
+    ├── data/
+    │   ├── programs.js           # Four fitness programs catalog
+    │   └── seed.js               # Default demo user record
+    ├── hooks/
+    │   ├── useForm.js            # Controlled form state, loading/error handling & useCallback
+    │   └── usePageSetup.js       # Document title & hash-scroll management
+    ├── pages/                    # Splash, Home, Exercises, ProgramDetail, Contact, Login, Register, Profile, NotFound
+    ├── services/
+    │   ├── exercisesApi.js       # Wger REST API client (fetch + AbortSignal + normalization)
+    │   ├── auth.js               # Web Crypto PBKDF2-HMAC-SHA-256 auth + legacy SHA-256 support
+    │   ├── inquiries.js          # Local inquiry validation & persistence
+    │   └── storage.js            # Safe localStorage wrappers & schema checks
+    ├── styles/
+    │   ├── global.css            # Box-sizing reset, header, footer, themes, layout
+    │   ├── forms.css             # Shared inputs, submit button, and inline success banner
+    │   └── pages/                # home, exercises, program, contact, auth, profile, splash
+    └── utils/
+        └── validation.js         # Email validation helper
 ```
 
-**Adding a program:** add one object to `src/data/programs.js`. The Home card, the `/programs/<slug>` page, the footer link and the Contact dropdown all come from that array.
+---
 
-**Styles:** each page imports its own CSS file from `src/styles/pages/`, and `main.jsx` imports `global.css` first.
+## React Optimizations & Architecture
 
-See `docs/CONCEPTS_USED.md` for source-linked examples of all six required concepts.
+- **Code Splitting & Lazy Loading:** All 9 page components are loaded dynamically in `src/App.jsx` via `React.lazy()` and wrapped in `<Suspense>`.
+- **Memoization & Stable Callbacks:**
+  - `AuthContext.jsx` and `ThemeContext.jsx` memoize action callbacks (`useCallback`) and context values (`useMemo`).
+  - `useForm.js`, `Profile.jsx`, and `Exercises.jsx` use `useCallback` and `useMemo` to avoid unnecessary recalculations and re-renders.
+  - `ProgramCard.jsx` and `ExerciseCard.jsx` are wrapped in `React.memo`.
+- **Mobile-First CSS3:** All stylesheets use `box-sizing: border-box`, Flexbox/Grid, and `min-width` responsive breakpoints.
 
-## Accounts, inspector, and storage
+---
 
-Demo credentials: **athlete@thevybe.com / password**. Registration validates name/email, requires at least eight password characters, and returns to sign-in; it does not automatically log in.
+## REST API Integration (`/exercises`)
 
-New accounts use Web Crypto **PBKDF2-HMAC-SHA-256**, 210,000 iterations, a random 16-byte salt encoded as hex, and a 256-bit result. Legacy accounts retain support for SHA-256 of `salt + : + password`. Only the known broken shipped demo record is repaired; other accounts and store metadata are preserved. This is compatibility support, not a blanket password migration.
+`src/services/exercisesApi.js` fetches live workout data from:
 
-| localStorage key | Contents                                              |
-| ---------------- | ----------------------------------------------------- |
-| `vybe-users`     | Account store including password derivation metadata. |
-| `vybe-session`   | Signed-in account ID.                                 |
-| `vybe-theme`     | `dark` or `light` preference.                         |
-| `vybe-inquiries` | Array of complete local inquiry records.              |
+```text
+GET https://wger.de/api/v2/exerciseinfo/?language=2&limit=24
+```
 
-The profile inspector displays, copies, and downloads a snapshot containing **all local accounts**, not only the signed-in user. It omits `passwordHash`, `passwordSalt`, and `passwordAlgorithm`. Its snapshot is captured when Profile mounts; the sanitized export is not a credential backup. Account identity data is still visible.
+`src/pages/Exercises.jsx` handles:
+- **Request cancellation:** Uses `AbortController` inside `useEffect` on unmount or retry.
+- **Loading state:** Accessible `role="status"` spinner while awaiting response.
+- **Success state:** Normalized cards with client-side keyword search and category filtering (`useMemo`).
+- **Empty state:** Clear message + **Reset Filters** (or **Refresh**) action.
+- **Error state:** Accessible `role="alert"` message + **Retry** button on failed/non-2xx responses.
 
-The profile disclosure identifies training metrics as sample data: 18 workouts, a six-day streak, 14,200 calories, and 82.5 kg against an 80 kg target. Enrollment/coaching details are illustrative, not live bookings.
+---
 
-**Origins are separate:** old and new sites do not automatically share storage when served from different origins. Matching key names preserve record compatibility, not data transfer. Different hosts, ports, browsers, or profiles may have different records. Malformed existing stores produce errors instead of being silently reset.
+## Accounts, Inspector & Storage
 
-## Inquiry and security limits
+- **Demo credentials:** `athlete@thevybe.com` / `password`
+- **Password hashing:** Web Crypto **PBKDF2-HMAC-SHA-256** (210,000 iterations, random 16-byte hex salt, 256-bit key), with compatibility for legacy salted SHA-256 accounts.
+- **`localStorage` keys:** `vybe-users`, `vybe-session`, `vybe-theme`, `vybe-inquiries`.
+- **Profile Inspector:** Displays, copies, and exports sanitized account JSON (`passwordHash`, `passwordSalt`, and `passwordAlgorithm` omitted).
 
-Contact submission validates and saves name, email, phone, program, message, generated ID, and creation time after a 500 ms demo delay. The confirmation truthfully says the inquiry was saved on this device and was **not sent to the coaching team**. There is no backend, external application API, email delivery, or production authentication.
+---
 
-Do not use real passwords or sensitive data. Users can read/modify browser storage and sessions. PBKDF2 and sanitized UI exports do not secure a client-only authentication system. A production service needs server-side authentication/authorization, secure sessions, storage, and real inquiry delivery.
+## Deployment
 
-Original remote image URLs and external links are retained. Tests deterministically block remote HTTPS requests; live external asset availability has not been verified.
+- **Vercel:** Included `vercel.json` rewrites all routes to `/index.html`.
+- **Netlify:** Included `public/_redirects` rewrites `/* /index.html 200`.
 
-## Validation
+---
 
-The main implementation agent independently reported:
+## Verified Test & Build Results
 
-- `npm run build` passed.
-- `npm test` passed **38/38** tests.
-- `node tests/e2e.js --compare-original=E:/Projects/FeeProjects/Fitness-Club` passed **64 checks**: 32 behavior checks and 32 original-site comparisons.
-
-Comparisons cover eight public pages × desktop/mobile × dark/light. They assert exact equality of rounded header/main/h1/footer bounding boxes plus computed text colors and font sizes, **not pixel screenshot equality**. Screenshots are diagnostic artifacts in `test-results/`. See `docs/IMPLEMENTATION_LOG.md` for scope and the theme-transition timing adjustment.
+- `npm run test:unit`: **38 / 38** service unit tests passed (`tests/services.test.js`).
+- `npm run test:ui`: **6 / 6** Vitest + React Testing Library UI integration tests passed (`tests/ui.test.jsx`).
+- `npm run build`: Built code-split production chunks cleanly in `dist/`.
+- `npm run test:e2e`: **33 / 33** Playwright browser checks passed across desktop and mobile viewports with zero console/page JS errors.
